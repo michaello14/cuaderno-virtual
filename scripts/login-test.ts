@@ -56,12 +56,38 @@ async function main() {
   console.log(`5. /admin sin sesión          ${res.status} -> ${(res.headers.get("location") ?? "").replace(BASE, "")}`);
 
   // 6. /api/upload sin sesión (no debe emitir token de subida)
+  const uploadBody = JSON.stringify({
+    type: "blob.generate-client-token",
+    payload: {
+      pathname: "prueba.jpg",
+      callbackUrl: `${BASE}/api/upload`,
+      clientPayload: null,
+      multipart: false,
+    },
+  });
+
   res = await fetch(`${BASE}/api/upload`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ type: "blob.generate-client-token", payload: { pathname: "x.mp4", callbackUrl: `${BASE}/api/upload` } }),
+    body: uploadBody,
   });
   console.log(`6. /api/upload sin sesión     ${res.status} ${res.status >= 400 ? "bloqueado (ok)" : "¡ABIERTO!"}`);
+
+  // 7. Con sesión sí debe emitir token: comprueba que Vercel Blob está conectado.
+  res = await fetch(`${BASE}/api/upload`, {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie: cookieHeader() },
+    body: uploadBody,
+  });
+  const uploadText = await res.text();
+  const blobOk = res.status === 200 && uploadText.includes("clientToken");
+  console.log(
+    `7. Almacenamiento de archivos ${res.status} ${
+      blobOk
+        ? "Blob conectado"
+        : "SIN BLOB — falta crear el store o volver a desplegar"
+    }`,
+  );
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
