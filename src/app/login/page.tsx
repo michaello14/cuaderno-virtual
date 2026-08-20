@@ -15,29 +15,19 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="grid-paper flex min-h-dvh items-center justify-center px-5 py-16">
+    <main className="flex min-h-dvh items-center justify-center px-5 py-16">
       <div className="w-full max-w-sm">
-        {/* Ticks de encuadre */}
-        <div className="relative border border-blueline/50 bg-prussian/60 p-7 sm:p-9">
-          <span
-            aria-hidden
-            className="absolute -left-px -top-px h-5 w-5 border-l-2 border-t-2 border-amber"
-          />
-          <span
-            aria-hidden
-            className="absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-amber"
-          />
-
-          <p className="tag mb-2 text-amber">Acceso restringido</p>
-          <h1 className="lettering mb-1 text-3xl text-chalk">{site.name}</h1>
-          <p className="mb-8 text-sm text-graphite">
+        <div className="sheet p-7 sm:p-9">
+          <p className="field-label mb-3">Acceso restringido</p>
+          <h1 className="display mb-2 text-3xl text-ink">{site.name}</h1>
+          <p className="mb-8 text-sm leading-relaxed text-ink-soft">
             Panel de administración del cuaderno.
           </p>
 
           <LoginForm />
         </div>
 
-        <p className="tag mt-5 text-center text-blueline/70">
+        <p className="datum mt-5 text-center text-ink-soft">
           {site.school} · {site.author}
         </p>
       </div>

@@ -21,11 +21,11 @@ export default async function EditPostPage({
 
   return (
     <>
-      <header className="mb-8 border-b border-blueline/30 pb-5">
-        <h1 className="font-display text-3xl uppercase tracking-[0.08em] text-chalk">
+      <header className="mb-8 border-b border-rule pb-5">
+        <h1 className="display text-3xl text-ink">
           Editar publicación
         </h1>
-        <p className="mt-1 truncate text-sm text-graphite">{post.title}</p>
+        <p className="mt-1 truncate text-sm text-ink-soft">{post.title}</p>
       </header>
 
       <PostForm action={action} post={post} submitLabel="Guardar cambios" />

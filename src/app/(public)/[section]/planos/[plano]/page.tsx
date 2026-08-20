@@ -79,6 +79,7 @@ export default async function PlanoPage({
         title={plano.title}
         blurb={plano.blurb}
         meta={plano.code}
+        line={getSubsection("planos").line}
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
@@ -100,19 +101,17 @@ export default async function PlanoPage({
         )}
 
         {/* Resto de láminas de la misma sección */}
-        <nav className="mt-16 border-t border-blueline/30 pt-6">
-          <p className="tag mb-4 text-blueline">
-            Otras láminas de {section.title}
-          </p>
-          <ul className="flex flex-wrap gap-2">
+        <nav className="mt-16 border-t border-rule pt-6">
+          <p className="field-label mb-5">Otras láminas de {section.title}</p>
+          <ul className="flex flex-wrap gap-2.5">
             {siblings.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={planoHref(section, item)}
-                  className="tag inline-flex items-center gap-2 border border-blueline/40 px-4 py-2.5 text-graphite transition-colors hover:border-amber hover:text-amber"
+                  className="inline-flex items-baseline gap-2.5 border border-rule bg-sheet px-4 py-2.5 transition-colors hover:border-pine"
                 >
-                  <span className="text-blueline">{item.code}</span>
-                  {item.title}
+                  <span className="datum text-pine">{item.code}</span>
+                  <span className="subhead text-sm text-ink">{item.title}</span>
                 </Link>
               </li>
             ))}

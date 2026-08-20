@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 
 /**
- * Transición ligera entre páginas: al cambiar la ruta el contenido se vuelve a
- * montar y entra con un desvanecido corto. Deliberadamente discreto — la
- * animación fuerte del sitio es el trazado del plano en /home.
+ * Transición entre páginas: al cambiar la ruta el contenido se vuelve a montar
+ * y entra con un desvanecido corto. Discreto a propósito — la única animación
+ * con peso del sitio es el trazado de la leyenda en /home.
  */
 export default function PageTransition({
   children,
@@ -14,7 +14,7 @@ export default function PageTransition({
 }) {
   const pathname = usePathname();
   return (
-    <div key={pathname} className="animate-fade-rise">
+    <div key={pathname} className="animate-rise-in">
       {children}
     </div>
   );

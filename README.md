@@ -1,6 +1,6 @@
 # Cuaderno Virtual — Dibujo Técnico / Diseño Aplicado
 
-Cuaderno virtual de **Leonardo Chapal Díaz** — I.E.M Técnico Industrial, grado 9-2.
+Cuaderno virtual de **Michael López** — I.E.M Técnico Industrial, grado 9-2.
 Reúne los planos, las consultas y los videos de apoyo de las dos secciones de la
 asignatura, con un panel privado para publicar el material.
 
@@ -80,8 +80,11 @@ quedan vacías en vez de romper el build.
 | `npm run typecheck` | Comprueba tipos sin compilar                    |
 | `npm run lint`      | ESLint                                          |
 | `npm run db:push`   | Aplica el esquema a Neon                        |
+| `npm run db:setup`  | Esquema + administrador + comprobación, de una  |
 | `npm run db:seed`   | Crea o actualiza el administrador               |
 | `npm run db:studio` | Explorador visual de la base de datos           |
+| `npm run doctor`    | Comprueba Neon, el esquema y el contenido       |
+| `npm run smoke`     | Prueba el login y la protección de `/admin`     |
 
 ---
 
@@ -126,7 +129,14 @@ Todas están documentadas en [`.env.example`](.env.example).
      npm run db:seed
      ```
 
-6. **Desplegar** — cada `git push` a `main` publica una nueva versión.
+6. **Comprobar la conexión**
+   ```bash
+   npm run doctor
+   ```
+   Muestra qué variables faltan, si el esquema está aplicado y cuántas
+   publicaciones hay. Nunca imprime credenciales.
+
+7. **Desplegar** — cada `git push` a `main` publica una nueva versión.
 
 > Para cambiar la contraseña después: actualiza `ADMIN_PASSWORD` (en `.env.local`
 > y en Vercel) y vuelve a ejecutar `npm run db:seed`.
@@ -144,6 +154,11 @@ El tope propio del proyecto es de **300 MB por archivo**, ajustable con
 `MAX_UPLOAD_MB`. Ten en cuenta que el plan gratuito de Vercel incluye una cuota
 de almacenamiento y de transferencia limitada: para videos largos conviene
 usar el enlace de YouTube en vez de subir el archivo.
+
+Al eliminar una publicación —o al quitarle un adjunto desde el panel— el
+archivo se borra también de Vercel Blob
+([`src/lib/blob.ts`](src/lib/blob.ts)), para que los videos huérfanos no sigan
+ocupando cuota.
 
 ---
 
@@ -174,20 +189,39 @@ src/
 
 ## Diseño
 
-Dirección visual **cianotipia**: el sitio se comporta como una lámina de dibujo
-técnico. Fondo azul de Prusia, retícula milimetrada a dos escalas, marcas de
-encuadre y centrado en los bordes, y el **rótulo** (title block) como pie de
-página. Regla del sistema: no hay sombras — en proyección ortogonal no existen;
-la profundidad se construye con grosor de línea y valor.
+Dirección visual **lámina sobre mesa**. El contenido real del cuaderno son
+fotos de dibujos hechos sobre papel blanco, así que el fondo es claro y frío
+—zinc de taller, no crema— y las fichas se apoyan encima como papel sobre una
+mesa de dibujo, en vez de pelearse con un fondo oscuro.
 
-- **Paleta**: `ferro #06121F`, `prussian #0C2038`, `blueline #2E6E9E`,
-  `cyan #5FD3F3`, `chalk #E8F1F8`, `graphite #8AA6BC`, `amber #FFA724`.
-- **Tipografía**: Archivo Narrow (lettering de lámina, linaje DIN),
-  IBM Plex Sans (texto), IBM Plex Mono (códigos, cotas y metadatos).
-- **Animación**: en `/home` un tornillo M12 se dibuja solo en el orden real de
-  trazado — eje, contornos, detalle, acotación. El resto son microinteracciones
-  discretas. Todo respeta `prefers-reduced-motion`.
+**El sistema de líneas.** En dibujo técnico cada tipo de línea significa algo.
+Ese vocabulario codifica aquí el tipo de contenido, y se distingue por
+**patrón, nunca por color**, igual que en una lámina real:
+
+| Línea | Significado | Subsección |
+| --------------------- | ------------------------- | --------------- |
+| Continua gruesa | arista vista, lo terminado | Planos |
+| Trazos | existe pero no se ve | Consultas |
+| Eje (trazo y punto) | la referencia que guía | Videos de apoyo |
+
+La marca acompaña cada enlace en la cabecera, las fichas de sección, las
+cabeceras de página y el pie. `/home` abre con la **leyenda de líneas**, como
+la que lleva cualquier lámina normalizada, y es la única secuencia animada del
+sitio: los tres trazos se dibujan de izquierda a derecha, uno tras otro.
+
+- **Paleta**: `zinc-table #EDEFEC` (mesa), `sheet #FFFFFF` (lámina),
+  `ink #191C19` (grafito), `ink-soft #5D635C`, `rule #CDD2CB`, y como único
+  acento `pine #1F5D46` — el verde del Faber-Castell 9000, el lápiz de dibujo.
+- **Tipografía**: Chivo para títulos y Petrona para el texto corrido —ambas de
+  Omnibus-Type, Buenos Aires—, con DM Mono para códigos de lámina, fechas y
+  contadores. El cuerpo va en serif a propósito: las consultas son textos de
+  investigación y se leen mejor así.
+- **Códigos de lámina** (`DA-02`, `FT-05`…): son dato real de la entrega, no
+  numeración decorativa. Por eso se muestran; y por eso las dos secciones, que
+  no son una secuencia, no van numeradas.
+- **Animación**: la leyenda al cargar `/home`, más microinteracciones discretas
+  al pasar el cursor. Todo respeta `prefers-reduced-motion`.
 
 ---
 
-© Leonardo Chapal Díaz — I.E.M Técnico Industrial, Pasto, Colombia.
+© Michael López — I.E.M Técnico Industrial, Pasto, Colombia.

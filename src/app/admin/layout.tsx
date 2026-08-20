@@ -22,33 +22,33 @@ export default async function AdminLayout({
   if (!session?.user) redirect("/login");
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ferro">
-      <header className="border-b border-blueline/40 bg-prussian/50">
+    <div className="flex min-h-dvh flex-col bg-zinc-table">
+      <header className="border-b border-rule bg-sheet">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <div className="flex items-baseline gap-4">
             <Link
               href="/admin"
-              className="font-display text-lg uppercase tracking-[0.12em] text-chalk"
+              className="subhead text-lg text-ink"
             >
               Panel
             </Link>
-            <span className="tag text-blueline">{site.name}</span>
+            <span className="datum text-ink-soft">{site.name}</span>
           </div>
 
           <div className="flex items-center gap-5">
             <Link
               href="/home"
-              className="tag text-graphite transition-colors hover:text-cyan"
+              className="datum text-ink-soft transition-colors hover:text-pine"
             >
               Ver el sitio
             </Link>
-            <span className="tag text-blueline">
+            <span className="datum text-ink-soft">
               {session.user.username ?? session.user.name}
             </span>
             <form action={logout}>
               <button
                 type="submit"
-                className="tag border border-blueline/50 px-3 py-2 text-graphite transition-colors hover:border-amber hover:text-amber"
+                className="datum border border-rule px-3 py-2 text-ink-soft transition-colors hover:border-pine hover:text-pine"
               >
                 Salir
               </button>

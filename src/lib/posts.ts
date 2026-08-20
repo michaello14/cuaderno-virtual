@@ -97,6 +97,33 @@ export async function getPostById(id: string): Promise<PostWithMedia | null> {
   }
 }
 
+/**
+ * Cuántas publicaciones tiene cada plano, en las dos secciones a la vez.
+ * Alimenta el índice general de láminas de /home con una sola consulta.
+ * La clave es `${section}:${planoSlug}`.
+ */
+export async function countPostsByPlano(): Promise<Record<string, number>> {
+  const db = tryGetDb();
+  if (!db) return {};
+
+  try {
+    const rows = await db
+      .select({ section: posts.section, planoSlug: posts.planoSlug })
+      .from(posts)
+      .where(and(eq(posts.published, true), eq(posts.subsection, "planos")));
+
+    return rows.reduce<Record<string, number>>((acc, row) => {
+      if (!row.planoSlug) return acc;
+      const key = `${row.section}:${row.planoSlug}`;
+      acc[key] = (acc[key] ?? 0) + 1;
+      return acc;
+    }, {});
+  } catch (error) {
+    console.error("[posts] countPostsByPlano falló:", error);
+    return {};
+  }
+}
+
 /** Conteo por subsección, usado para las estadísticas de /home. */
 export async function countPosts(): Promise<number> {
   const db = tryGetDb();

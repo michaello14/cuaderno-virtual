@@ -26,12 +26,12 @@ export default async function AdminHome() {
 
   return (
     <>
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-blueline/30 pb-5">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
         <div>
-          <h1 className="font-display text-3xl uppercase tracking-[0.08em] text-chalk">
+          <h1 className="display text-3xl text-ink">
             Publicaciones
           </h1>
-          <p className="mt-1 text-sm text-graphite">
+          <p className="mt-1 text-sm text-ink-soft">
             {posts.length === 0
               ? "Aún no hay publicaciones."
               : `${posts.length} ${posts.length === 1 ? "publicación" : "publicaciones"} en el cuaderno.`}
@@ -40,25 +40,25 @@ export default async function AdminHome() {
 
         <Link
           href="/admin/posts/nuevo"
-          className="tag border border-amber bg-amber px-5 py-3 text-ferro transition-colors hover:bg-transparent hover:text-amber"
+          className="datum border-2 border-ink bg-ink px-5 py-3 text-sheet transition-colors hover:border-pine hover:bg-pine"
         >
           Crear publicación
         </Link>
       </header>
 
       {!isDatabaseConfigured ? (
-        <p className="mb-6 border-l-2 border-amber bg-amber/10 px-4 py-3 text-sm text-amber">
+        <p className="mb-6 border-l-2 border-pine bg-pine-wash px-4 py-3 text-sm text-pine">
           Falta <code className="font-mono">DATABASE_URL</code>. Conecta la base
           de datos de Neon para poder guardar publicaciones.
         </p>
       ) : null}
 
       {posts.length === 0 ? (
-        <div className="border border-dashed border-blueline/40 px-6 py-16 text-center">
-          <p className="mb-2 font-display text-lg uppercase tracking-wide text-graphite">
+        <div className="border border-dashed border-rule px-6 py-16 text-center">
+          <p className="mb-2 subhead text-lg text-ink-soft">
             Empieza por la primera publicación
           </p>
-          <p className="text-sm text-graphite/70">
+          <p className="text-sm text-ink-soft">
             Elige a qué sección y subsección pertenece, y adjunta videos, fotos
             o enlaces.
           </p>
@@ -83,35 +83,35 @@ export default async function AdminHome() {
             return (
               <li
                 key={post.id}
-                className="flex flex-wrap items-center justify-between gap-4 border border-blueline/40 bg-prussian/90 px-5 py-4"
+                className="flex flex-wrap items-center justify-between gap-4 border border-rule bg-sheet px-5 py-4"
               >
                 <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                    <span className="tag text-amber">
+                    <span className="datum text-pine">
                       {SECTION_LABELS[post.section]}
                     </span>
-                    <span className="tag text-blueline">/</span>
-                    <span className="tag text-blueline">
+                    <span className="datum text-ink-soft">/</span>
+                    <span className="datum text-ink-soft">
                       {SUBSECTION_LABELS[post.subsection]}
                     </span>
                     {plano ? (
                       <>
-                        <span className="tag text-blueline">/</span>
-                        <span className="tag text-cyan">{plano.title}</span>
+                        <span className="datum text-ink-soft">/</span>
+                        <span className="datum text-pine">{plano.title}</span>
                       </>
                     ) : null}
                     {!post.published ? (
-                      <span className="tag border border-graphite/40 px-2 py-0.5 text-graphite">
+                      <span className="datum border border-rule px-2 py-0.5 text-ink-soft">
                         Borrador
                       </span>
                     ) : null}
                   </div>
 
-                  <p className="truncate font-display text-lg uppercase tracking-wide text-chalk">
+                  <p className="truncate subhead text-lg text-ink">
                     {post.title}
                   </p>
 
-                  <p className="tag mt-1.5 text-blueline">
+                  <p className="datum mt-1.5 text-ink-soft">
                     {formatDate(post.updatedAt)}
                     {post.media.length > 0
                       ? ` · ${Object.entries(counts)
@@ -127,7 +127,7 @@ export default async function AdminHome() {
                 <div className="flex shrink-0 items-center gap-2">
                   <Link
                     href={`/admin/posts/${post.id}`}
-                    className="tag border border-blueline/50 px-4 py-2.5 text-chalk transition-colors hover:border-cyan hover:text-cyan"
+                    className="datum border border-rule px-4 py-2.5 text-ink transition-colors hover:border-pine hover:text-pine"
                   >
                     Editar
                   </Link>
@@ -135,7 +135,7 @@ export default async function AdminHome() {
                     <input type="hidden" name="id" value={post.id} />
                     <button
                       type="submit"
-                      className="tag border border-blueline/50 px-4 py-2.5 text-graphite transition-colors hover:border-amber hover:text-amber"
+                      className="datum border border-rule px-4 py-2.5 text-ink-soft transition-colors hover:border-pine hover:text-pine"
                     >
                       Eliminar
                     </button>

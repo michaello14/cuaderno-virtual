@@ -42,7 +42,7 @@ function SubmitButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="tag border border-amber bg-amber px-6 py-3.5 text-ferro transition-colors hover:bg-transparent hover:text-amber disabled:cursor-not-allowed disabled:opacity-60"
+      className="datum border-2 border-ink bg-ink px-6 py-3.5 text-sheet transition-colors hover:border-pine hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Guardando…" : label}
     </button>
@@ -50,8 +50,8 @@ function SubmitButton({ label }: { label: string }) {
 }
 
 const fieldClass =
-  "w-full border border-blueline/50 bg-ferro px-3.5 py-2.5 text-sm text-chalk outline-none transition-colors focus:border-cyan";
-const labelClass = "tag mb-2 block text-blueline";
+  "w-full border border-rule bg-sheet-sunk px-3.5 py-2.5 text-sm text-ink outline-none transition-colors focus:border-pine";
+const labelClass = "field-label mb-2 block";
 
 export default function PostForm({
   post,
@@ -178,8 +178,8 @@ export default function PostForm({
       <input type="hidden" name="media" value={serializedMedia} />
 
       {/* ---- Datos de la publicación ------------------------------------ */}
-      <section className="border border-blueline/40 bg-prussian/85 p-5">
-        <h2 className="tag mb-5 text-amber">Datos</h2>
+      <section className="border border-rule bg-sheet p-5">
+        <h2 className="datum mb-5 text-pine">Datos</h2>
 
         <div className="flex flex-col gap-4">
           <div>
@@ -224,8 +224,8 @@ export default function PostForm({
       </section>
 
       {/* ---- Ubicación en el sitio -------------------------------------- */}
-      <section className="border border-blueline/40 bg-prussian/85 p-5">
-        <h2 className="tag mb-5 text-amber">Donde se publica</h2>
+      <section className="border border-rule bg-sheet p-5">
+        <h2 className="datum mb-5 text-pine">Donde se publica</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -307,12 +307,12 @@ export default function PostForm({
             />
           </div>
 
-          <label className="flex items-end gap-3 pb-2.5 text-sm text-chalk">
+          <label className="flex items-end gap-3 pb-2.5 text-sm text-ink">
             <input
               type="checkbox"
               name="published"
               defaultChecked={post?.published ?? true}
-              className="h-4 w-4 accent-[var(--color-amber)]"
+              className="h-4 w-4 accent-[var(--color-pine)]"
             />
             Visible en el sitio público
           </label>
@@ -320,35 +320,35 @@ export default function PostForm({
       </section>
 
       {/* ---- Adjuntos ---------------------------------------------------- */}
-      <section className="border border-blueline/40 bg-prussian/85 p-5">
+      <section className="border border-rule bg-sheet p-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="tag text-amber">Adjuntos</h2>
+          <h2 className="datum text-pine">Adjuntos</h2>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => addMedia("youtube")}
-              className="tag border border-blueline/50 px-3 py-2 text-graphite transition-colors hover:border-cyan hover:text-cyan"
+              className="datum border border-rule px-3 py-2 text-ink-soft transition-colors hover:border-pine hover:text-pine"
             >
               + YouTube
             </button>
             <button
               type="button"
               onClick={() => addMedia("link")}
-              className="tag border border-blueline/50 px-3 py-2 text-graphite transition-colors hover:border-cyan hover:text-cyan"
+              className="datum border border-rule px-3 py-2 text-ink-soft transition-colors hover:border-pine hover:text-pine"
             >
               + Enlace
             </button>
             <button
               type="button"
               onClick={() => imageInput.current?.click()}
-              className="tag border border-blueline/50 px-3 py-2 text-graphite transition-colors hover:border-cyan hover:text-cyan"
+              className="datum border border-rule px-3 py-2 text-ink-soft transition-colors hover:border-pine hover:text-pine"
             >
               + Fotos
             </button>
             <button
               type="button"
               onClick={() => videoInput.current?.click()}
-              className="tag border border-blueline/50 px-3 py-2 text-graphite transition-colors hover:border-cyan hover:text-cyan"
+              className="datum border border-rule px-3 py-2 text-ink-soft transition-colors hover:border-pine hover:text-pine"
             >
               + Video
             </button>
@@ -378,7 +378,7 @@ export default function PostForm({
         />
 
         {media.length === 0 ? (
-          <p className="border border-dashed border-blueline/40 px-4 py-8 text-center text-sm text-graphite">
+          <p className="border border-dashed border-rule px-4 py-8 text-center text-sm text-ink-soft">
             Sin adjuntos. Agrega un video de YouTube, sube fotos o un video
             desde tu computador, o pega un enlace.
           </p>
@@ -391,10 +391,10 @@ export default function PostForm({
               return (
                 <li
                   key={item.key}
-                  className="border border-blueline/40 bg-ferro/90 p-4"
+                  className="border border-rule bg-sheet-sunk p-4"
                 >
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <span className="tag text-cyan">
+                    <span className="datum text-pine">
                       {String(index + 1).padStart(2, "0")} ·{" "}
                       {TYPE_LABELS[item.type]}
                     </span>
@@ -404,7 +404,7 @@ export default function PostForm({
                         onClick={() => move(item.key, -1)}
                         disabled={index === 0}
                         aria-label="Subir en la lista"
-                        className="tag px-2 py-1 text-graphite transition-colors hover:text-cyan disabled:opacity-30"
+                        className="datum px-2 py-1 text-ink-soft transition-colors hover:text-pine disabled:opacity-30"
                       >
                         ↑
                       </button>
@@ -413,14 +413,14 @@ export default function PostForm({
                         onClick={() => move(item.key, 1)}
                         disabled={index === media.length - 1}
                         aria-label="Bajar en la lista"
-                        className="tag px-2 py-1 text-graphite transition-colors hover:text-cyan disabled:opacity-30"
+                        className="datum px-2 py-1 text-ink-soft transition-colors hover:text-pine disabled:opacity-30"
                       >
                         ↓
                       </button>
                       <button
                         type="button"
                         onClick={() => removeMedia(item.key)}
-                        className="tag px-2 py-1 text-graphite transition-colors hover:text-amber"
+                        className="datum px-2 py-1 text-ink-soft transition-colors hover:text-pine"
                       >
                         Quitar
                       </button>
@@ -429,13 +429,13 @@ export default function PostForm({
 
                   {item.progress !== undefined ? (
                     <div>
-                      <div className="mb-2 h-1 w-full bg-blueline/30">
+                      <div className="mb-2 h-1 w-full bg-rule">
                         <div
-                          className="h-full bg-amber transition-[width]"
+                          className="h-full bg-pine transition-[width]"
                           style={{ width: `${item.progress}%` }}
                         />
                       </div>
-                      <p className="tag text-graphite">
+                      <p className="datum text-ink-soft">
                         Subiendo {item.fileName} — {item.progress}%
                         {item.fileSize
                           ? ` de ${formatBytes(item.fileSize)}`
@@ -445,7 +445,7 @@ export default function PostForm({
                   ) : (
                     <div className="flex flex-col gap-2">
                       {item.type === "image" || item.type === "video_upload" ? (
-                        <p className="tag break-all text-graphite">
+                        <p className="datum break-all text-ink-soft">
                           {item.fileName ?? item.url}
                           {item.fileSize
                             ? ` · ${formatBytes(item.fileSize)}`
@@ -478,13 +478,13 @@ export default function PostForm({
                   )}
 
                   {badYoutube ? (
-                    <p className="tag mt-2 text-amber">
+                    <p className="datum mt-2 text-pine">
                       Ese enlace no parece un video de YouTube.
                     </p>
                   ) : null}
 
                   {item.error ? (
-                    <p className="tag mt-2 text-amber">{item.error}</p>
+                    <p className="datum mt-2 text-pine">{item.error}</p>
                   ) : null}
                 </li>
               );
@@ -496,7 +496,7 @@ export default function PostForm({
       {state.error ? (
         <p
           role="alert"
-          className="border-l-2 border-amber bg-amber/10 px-4 py-3 text-sm text-amber"
+          className="border-l-2 border-pine bg-pine-wash px-4 py-3 text-sm text-pine"
         >
           {state.error}
         </p>
@@ -506,12 +506,12 @@ export default function PostForm({
         <SubmitButton label={submitLabel} />
         <Link
           href="/admin"
-          className="tag border border-blueline/50 px-6 py-3.5 text-graphite transition-colors hover:border-cyan hover:text-cyan"
+          className="datum border border-rule px-6 py-3.5 text-ink-soft transition-colors hover:border-pine hover:text-pine"
         >
           Cancelar
         </Link>
         {uploading ? (
-          <span className="tag text-amber">
+          <span className="datum text-pine">
             Espera a que terminen las subidas para guardar.
           </span>
         ) : null}

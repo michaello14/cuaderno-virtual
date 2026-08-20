@@ -1,40 +1,47 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CUADERNO VIRTUAL — sistema visual "cianotipo"
-   Referencia: un plano técnico real. Fondo azul de Prusia (el color de una
-   cianotipia), retícula milimetrada, líneas de cota, y el rótulo como pieza
-   estructural. Regla del sistema: NO hay sombras — en proyección ortogonal
-   no existen. La profundidad se construye con grosor de línea y valor.
+   CUADERNO VIRTUAL — sistema visual "lámina sobre mesa"
+
+   El contenido real del sitio son fotos de dibujos hechos sobre papel blanco.
+   Por eso el fondo es claro y frío (zinc de taller, no crema): las láminas se
+   apoyan encima como papel sobre una mesa de dibujo, en vez de pelearse con
+   un fondo oscuro.
+
+   Regla del sistema: los TIPOS DE LÍNEA codifican el tipo de contenido, y se
+   distinguen por patrón —nunca por color—, igual que en una lámina real.
+     · continua gruesa   arista vista .......... Planos
+     · trazos            existe pero no se ve ... Consultas
+     · eje (trazo-punto) la referencia que guía . Videos de apoyo
    ========================================================================== */
 
 @theme {
-  /* --- Tinta y papel --------------------------------------------------- */
-  --color-ferro: #06121f; /* fondo: cianotipia más profunda        */
-  --color-prussian: #0c2038; /* panel elevado                          */
-  --color-prussian-2: #102a48; /* panel sobre panel                      */
-  --color-blueline: #2e6e9e; /* línea estructural media                */
-  --color-cyan: #5fd3f3; /* traza activa / hover                   */
-  --color-chalk: #e8f1f8; /* tinta blanca sobre el azul             */
-  --color-graphite: #8aa6bc; /* texto secundario                       */
-  --color-amber: #ffa724; /* línea de corte / acento cálido         */
-  --color-amber-deep: #c97a06;
+  /* --- Superficies ----------------------------------------------------- */
+  --color-zinc-table: #edefec; /* mesa de dibujo: gris frío        */
+  --color-sheet: #ffffff; /* la lámina: papel blanco          */
+  --color-sheet-sunk: #f6f7f5; /* hueco / campo de formulario      */
+
+  /* --- Tinta ----------------------------------------------------------- */
+  --color-ink: #191c19; /* grafito: texto principal         */
+  --color-ink-soft: #5d635c; /* texto secundario                 */
+  --color-rule: #cdd2cb; /* líneas de separación             */
+
+  /* --- Acento: verde Faber-Castell 9000, el lápiz de dibujo ------------ */
+  --color-pine: #1f5d46;
+  --color-pine-bright: #2c7f60;
+  --color-pine-wash: #e4ede7;
 
   /* --- Tipografía ------------------------------------------------------ */
-  --font-display: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
-  --font-body: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "Courier New", monospace;
+  /* Chivo y Petrona: Omnibus-Type, Buenos Aires. */
+  --font-display: var(--font-chivo), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-petrona), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, "Courier New", monospace;
 
-  /* --- Grosores de línea (equivalentes a plumillas) -------------------- */
-  --line-thin: 1px; /* 0,25 mm — retícula, detalles      */
-  --line-base: 1px; /* 0,50 mm — contornos, bordes       */
-  --line-bold: 2px; /* 0,70 mm — énfasis, línea de corte */
+  /* --- Grosores de plumilla -------------------------------------------- */
+  --line-fine: 1px; /* 0,25 mm */
+  --line-heavy: 2px; /* 0,70 mm */
 
-  /* --- Retícula -------------------------------------------------------- */
-  --grid-minor: 12px;
-  --grid-major: 60px;
-
-  --ease-draft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* --------------------------------------------------------------------------
@@ -42,7 +49,7 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -51,119 +58,134 @@ html {
 }
 
 body {
-  background-color: var(--color-ferro);
-  color: var(--color-chalk);
+  background-color: var(--color-zinc-table);
+  color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   min-height: 100dvh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-amber);
-  color: var(--color-ferro);
+  background: var(--color-pine);
+  color: var(--color-sheet);
 }
 
 :focus-visible {
-  outline: var(--line-bold) solid var(--color-amber);
+  outline: var(--line-heavy) solid var(--color-pine);
   outline-offset: 3px;
 }
 
 /* --------------------------------------------------------------------------
-   Papel milimetrado — retícula de dos escalas, como en papel de dibujo
+   Roles tipográficos
    -------------------------------------------------------------------------- */
 
-@utility grid-paper {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-blueline) 14%, transparent) var(--line-thin),
-      transparent var(--line-thin)
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-blueline) 14%, transparent) var(--line-thin),
-      transparent var(--line-thin)
-    ),
-    linear-gradient(
-      to right,
-      color-mix(in oklab, var(--color-blueline) 6%, transparent) var(--line-thin),
-      transparent var(--line-thin)
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-blueline) 6%, transparent) var(--line-thin),
-      transparent var(--line-thin)
-    );
-  background-size:
-    var(--grid-major) var(--grid-major),
-    var(--grid-major) var(--grid-major),
-    var(--grid-minor) var(--grid-minor),
-    var(--grid-minor) var(--grid-minor);
-}
-
-/* Retícula isométrica: para las zonas de "perspectiva". */
-@utility grid-iso {
-  background-image:
-    repeating-linear-gradient(
-      60deg,
-      color-mix(in oklab, var(--color-blueline) 12%, transparent) 0 var(--line-thin),
-      transparent var(--line-thin) 22px
-    ),
-    repeating-linear-gradient(
-      -60deg,
-      color-mix(in oklab, var(--color-blueline) 12%, transparent) 0 var(--line-thin),
-      transparent var(--line-thin) 22px
-    );
-}
-
-/* --------------------------------------------------------------------------
-   Tipografía de lámina
-   -------------------------------------------------------------------------- */
-
-@utility lettering {
+/* Títulos: grotesca pesada, muy apretada. */
+@utility display {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
 }
 
-/* Etiqueta técnica: códigos, cotas, metadatos. */
-@utility tag {
+/* Nombres de sección y de ficha: grotesca media. */
+@utility subhead {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+
+/* Datos técnicos: códigos de lámina, fechas, contadores. */
+@utility datum {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Etiqueta de campo: el registro más pequeño del sistema. */
+@utility field-label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   line-height: 1;
+  color: var(--color-ink-soft);
 }
 
 /* --------------------------------------------------------------------------
-   Marco de lámina — ticks en las esquinas y marcas de centrado en los bordes
+   Los tres tipos de línea — la pieza que sostiene todo el sistema.
+   Se dibujan con gradientes para poder controlar el patrón exacto.
    -------------------------------------------------------------------------- */
 
-@utility sheet-frame {
-  position: relative;
-  border: var(--line-base) solid
-    color-mix(in oklab, var(--color-blueline) 45%, transparent);
+/* Continua gruesa — arista vista. Lo terminado: Planos. */
+@utility line-visible {
+  height: var(--line-heavy);
+  background-color: currentColor;
+}
+
+/* Trazos — arista oculta. Lo investigado: Consultas. */
+@utility line-hidden {
+  height: var(--line-heavy);
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 9px,
+    transparent 9px 15px
+  );
+}
+
+/* Trazo y punto — eje. La referencia: Videos de apoyo. */
+@utility line-axis {
+  height: var(--line-heavy);
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 12px,
+    transparent 12px 17px,
+    currentColor 17px 20px,
+    transparent 20px 25px
+  );
 }
 
 /* --------------------------------------------------------------------------
-   Animaciones
+   La lámina: papel blanco levantado sobre la mesa.
+   Aquí SÍ hay sombra —es papel sobre una superficie—, pero muy contenida.
    -------------------------------------------------------------------------- */
 
-@keyframes trace-in {
-  from {
-    stroke-dashoffset: var(--dash, 1200);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+@utility sheet {
+  background-color: var(--color-sheet);
+  border: var(--line-fine) solid var(--color-rule);
+  box-shadow:
+    0 1px 2px rgb(25 28 25 / 0.04),
+    0 4px 14px -6px rgb(25 28 25 / 0.09);
 }
 
-@keyframes axis-x {
+@utility sheet-raise {
+  transition:
+    transform 0.28s var(--ease-draw),
+    box-shadow 0.28s var(--ease-draw),
+    border-color 0.28s var(--ease-draw);
+}
+
+@utility sheet-raise-on {
+  transform: translateY(-3px);
+  border-color: var(--color-pine);
+  box-shadow:
+    0 2px 4px rgb(25 28 25 / 0.05),
+    0 14px 28px -10px rgb(25 28 25 / 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   Animaciones — se usan con cuentagotas. La única secuencia orquestada del
+   sitio es el trazado de la leyenda de líneas en /home.
+   -------------------------------------------------------------------------- */
+
+@keyframes draw-line {
   from {
     transform: scaleX(0);
   }
@@ -172,19 +194,10 @@ body {
   }
 }
 
-@keyframes axis-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes fade-rise {
+@keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -192,31 +205,12 @@ body {
   }
 }
 
-@keyframes sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes blink-tick {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@utility animate-fade-rise {
-  animation: fade-rise 0.6s var(--ease-draft) both;
+@utility animate-rise-in {
+  animation: rise-in 0.45s var(--ease-draw) both;
 }
 
 /* --------------------------------------------------------------------------
-   Accesibilidad: si se pide menos movimiento, todo aparece ya "dibujado"
+   Accesibilidad
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,9 +224,5 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  [data-draw] {
-    stroke-dashoffset: 0 !important;
   }
 }

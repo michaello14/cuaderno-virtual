@@ -5,13 +5,16 @@ import { useFormStatus } from "react-dom";
 
 import { type LoginState, login } from "./actions";
 
+const fieldClass =
+  "w-full border border-rule bg-sheet-sunk px-4 py-3 font-mono text-sm text-ink outline-none transition-colors focus:border-pine";
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
       disabled={pending}
-      className="tag w-full border border-amber bg-amber px-6 py-4 text-ferro transition-colors hover:bg-transparent hover:text-amber disabled:cursor-not-allowed disabled:opacity-60"
+      className="subhead w-full border-2 border-ink bg-ink px-6 py-3.5 text-sm text-sheet transition-colors hover:border-pine hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Verificando…" : "Entrar"}
     </button>
@@ -24,7 +27,7 @@ export default function LoginForm() {
   return (
     <form action={formAction} className="flex flex-col gap-5">
       <div>
-        <label htmlFor="username" className="tag mb-2 block text-blueline">
+        <label htmlFor="username" className="field-label mb-2 block">
           Usuario
         </label>
         <input
@@ -34,12 +37,12 @@ export default function LoginForm() {
           required
           autoComplete="username"
           autoFocus
-          className="w-full border border-blueline/50 bg-ferro px-4 py-3 font-mono text-sm text-chalk outline-none transition-colors focus:border-cyan"
+          className={fieldClass}
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="tag mb-2 block text-blueline">
+        <label htmlFor="password" className="field-label mb-2 block">
           Contraseña
         </label>
         <input
@@ -48,14 +51,14 @@ export default function LoginForm() {
           type="password"
           required
           autoComplete="current-password"
-          className="w-full border border-blueline/50 bg-ferro px-4 py-3 font-mono text-sm text-chalk outline-none transition-colors focus:border-cyan"
+          className={fieldClass}
         />
       </div>
 
       {state.error ? (
         <p
           role="alert"
-          className="border-l-2 border-amber bg-amber/10 px-4 py-3 text-sm text-amber"
+          className="border-l-2 border-pine bg-pine-wash px-4 py-3 text-sm text-ink"
         >
           {state.error}
         </p>

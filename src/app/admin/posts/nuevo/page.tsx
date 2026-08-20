@@ -5,11 +5,11 @@ import { createPost } from "../../actions";
 export default function NewPostPage() {
   return (
     <>
-      <header className="mb-8 border-b border-blueline/30 pb-5">
-        <h1 className="font-display text-3xl uppercase tracking-[0.08em] text-chalk">
+      <header className="mb-8 border-b border-rule pb-5">
+        <h1 className="display text-3xl text-ink">
           Nueva publicación
         </h1>
-        <p className="mt-1 text-sm text-graphite">
+        <p className="mt-1 text-sm text-ink-soft">
           Elige dónde aparece y adjunta el material.
         </p>
       </header>

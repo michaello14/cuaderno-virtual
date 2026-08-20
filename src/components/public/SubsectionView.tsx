@@ -35,6 +35,7 @@ export default async function SubsectionView({
         title={sub.title}
         blurb={sub.blurb}
         meta={`${String(posts.length).padStart(2, "0")} publicaciones`}
+        line={sub.line}
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">

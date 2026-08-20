@@ -1,87 +1,85 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import DimensionLine from "@/components/public/DimensionLine";
-import HeroBlueprint from "@/components/public/HeroBlueprint";
+import LineLegend from "@/components/public/LineLegend";
+import PlateIndex from "@/components/public/PlateIndex";
 import SectionPanel from "@/components/public/SectionPanel";
-import { SECTIONS, site } from "@/lib/site";
+import { countPostsByPlano } from "@/lib/posts";
+import { SECTIONS, getSubsection, site } from "@/lib/site";
+
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: "Índice",
   description: `Cuaderno virtual de ${site.subject} — planos, consultas y videos de apoyo. ${site.school}.`,
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const counts = await countPostsByPlano();
   const totalPlanos = SECTIONS.reduce(
     (total, section) => total + section.planos.length,
     0,
   );
 
+  // La leyenda se muestra en el orden en que se trabaja una lámina: primero se
+  // consulta, luego se mira la referencia, y al final se traza.
+  const legend = [
+    getSubsection("planos"),
+    getSubsection("consultas"),
+    getSubsection("videos"),
+  ];
+
   return (
     <>
       {/* ---------------------------------------------------------------
-          Portada: el enunciado a la izquierda, el plano trazándose solo
-          a la derecha.
+          Portada: el enunciado y, al lado, la leyenda de líneas con la
+          que está organizado todo el cuaderno.
          --------------------------------------------------------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:px-8 sm:pt-16">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <section className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-16">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="tag mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-blueline">
-              <span className="text-amber">{site.school}</span>
-              <span aria-hidden>·</span>
-              <span>{site.course}</span>
+            <p className="field-label mb-7">
+              {site.school} · {site.course}
             </p>
 
-            <h1 className="lettering mb-6 text-[clamp(2.75rem,9vw,5.5rem)] text-chalk">
-              Dibujo
+            <h1 className="display mb-7 text-[clamp(2.5rem,6.5vw,4.5rem)] text-ink">
+              Dibujo Técnico
               <br />
-              <span className="text-cyan">Técnico</span>
+              <span className="text-pine">y Diseño Aplicado</span>
             </h1>
 
-            <DimensionLine
-              value={`${SECTIONS.length} secciones · ${totalPlanos} planos`}
-              className="mb-7 max-w-md"
-            />
-
-            <p className="mb-9 max-w-md text-base leading-relaxed text-graphite">
-              El cuaderno virtual de {site.author}. Reúne los planos, las
-              consultas y los videos de apoyo de las dos secciones de la
-              asignatura, cada lámina con su proceso.
+            <p className="mb-8 max-w-lg text-lg leading-relaxed text-ink-soft">
+              El cuaderno de {site.author}: las láminas trazadas durante el año,
+              las consultas que las preceden y los videos que sirvieron de
+              referencia. Cada tipo de contenido lleva su propia línea.
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              {SECTIONS.map((section, index) => (
-                <Link
-                  key={section.slug}
-                  href={`/${section.slug}`}
-                  className={`tag group relative overflow-hidden border px-6 py-4 transition-colors ${
-                    index === 0
-                      ? "border-amber text-amber hover:bg-amber hover:text-ferro"
-                      : "border-blueline/60 text-chalk hover:border-cyan hover:text-cyan"
-                  }`}
-                >
-                  {section.title}
-                </Link>
-              ))}
-            </div>
+            <dl className="flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-6">
+              <div>
+                <dt className="field-label mb-1.5">Secciones</dt>
+                <dd className="datum text-ink">{SECTIONS.length}</dd>
+              </div>
+              <div>
+                <dt className="field-label mb-1.5">Láminas</dt>
+                <dd className="datum text-ink">{totalPlanos}</dd>
+              </div>
+              <div>
+                <dt className="field-label mb-1.5">Asignatura</dt>
+                <dd className="datum text-ink">{site.subject}</dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="relative border border-blueline/30 bg-prussian/70 p-4 sm:p-7">
-            <span className="tag absolute -top-2.5 left-5 bg-ferro px-2 text-blueline">
-              Lámina de portada
-            </span>
-            <HeroBlueprint />
-          </div>
+          <LineLegend subsections={legend} />
         </div>
       </section>
 
       {/* ---------------------------------------------------------------
           Las dos secciones
          --------------------------------------------------------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-        <header className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-blueline/30 pb-4">
-          <h2 className="lettering text-2xl text-chalk">Contenido</h2>
-          <p className="tag text-blueline">Elige una sección para empezar</p>
+      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+        <header className="mb-7 flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+          <h2 className="display text-2xl text-ink">Secciones</h2>
+          <p className="datum text-ink-soft">Elige por dónde empezar</p>
         </header>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -89,6 +87,20 @@ export default function HomePage() {
             <SectionPanel key={section.slug} section={section} />
           ))}
         </div>
+      </section>
+
+      {/* ---------------------------------------------------------------
+          Índice general de láminas
+         --------------------------------------------------------------- */}
+      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+        <header className="mb-7 flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+          <h2 className="display text-2xl text-ink">Índice de láminas</h2>
+          <p className="datum text-ink-soft">
+            {totalPlanos} láminas en las dos secciones
+          </p>
+        </header>
+
+        <PlateIndex counts={counts} />
       </section>
     </>
   );

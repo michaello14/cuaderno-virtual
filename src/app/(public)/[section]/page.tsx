@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import LineMark from "@/components/public/LineMark";
 import PageHeader from "@/components/public/PageHeader";
 import { SECTIONS, getSection, getSubsections, subsectionHref } from "@/lib/site";
 
@@ -37,41 +38,31 @@ export default async function SectionPage({
         section={section}
         title={section.title}
         blurb={section.description}
-        meta={`${section.planos.length} planos`}
+        meta={`${section.planos.length} láminas`}
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
         <div className="grid gap-5 md:grid-cols-3">
-          {subsections.map((sub, index) => (
+          {subsections.map((sub) => (
             <Link
               key={sub.slug}
               href={subsectionHref(section, sub.slug)}
-              className="group relative flex flex-col border border-blueline/40 bg-prussian/90 p-6 transition-colors duration-300 hover:border-cyan/70"
+              className="sheet sheet-raise group flex flex-col p-6 hover:sheet-raise-on"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -left-px -top-px h-4 w-4 border-l-2 border-t-2 border-amber opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              <LineMark
+                line={sub.line}
+                className="mb-6 w-full text-ink transition-colors duration-300 group-hover:text-pine"
               />
 
-              <span className="tag mb-5 text-blueline">
-                {String(section.index).padStart(2, "0")}.
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <h2 className="lettering mb-2 text-2xl text-chalk transition-colors group-hover:text-cyan">
+              <h2 className="subhead mb-2 text-xl text-ink transition-colors group-hover:text-pine">
                 {sub.title}
               </h2>
 
-              <p className="mb-8 text-sm leading-relaxed text-graphite">
+              <p className="mb-8 text-sm leading-relaxed text-ink-soft">
                 {sub.blurb}
               </p>
 
-              <span
-                aria-hidden
-                className="tag mt-auto text-amber transition-transform duration-300 group-hover:translate-x-1"
-              >
-                Abrir →
-              </span>
+              <p className="datum mt-auto text-ink-soft">{sub.lineName}</p>
             </Link>
           ))}
         </div>

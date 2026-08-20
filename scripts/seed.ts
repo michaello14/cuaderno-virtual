@@ -6,6 +6,7 @@ import { drizzle } from "drizzle-orm/neon-http";
 
 import { users } from "../src/db/schema";
 import { hashPassword } from "../src/lib/password";
+import { site } from "../src/lib/site";
 
 /**
  * Crea (o actualiza) la única cuenta de administrador a partir de
@@ -48,14 +49,14 @@ async function main() {
   if (existing) {
     await db
       .update(users)
-      .set({ passwordHash })
+      .set({ passwordHash, name: site.author })
       .where(eq(users.id, existing.id));
     console.log(`Contraseña actualizada para el usuario "${username}".`);
   } else {
     await db.insert(users).values({
       username,
       passwordHash,
-      name: "Leonardo Chapal Díaz",
+      name: site.author,
     });
     console.log(`Administrador "${username}" creado correctamente.`);
   }

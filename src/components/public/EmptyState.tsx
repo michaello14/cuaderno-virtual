@@ -1,6 +1,6 @@
 /**
- * Estado vacío: una hoja sin trazar. Dice qué falta y quién lo llena, en vez
- * de disculparse.
+ * Estado vacío: dice qué falta y quién lo llena, sin disculparse. El borde
+ * discontinuo es el mismo trazo con el que se marca lo que aún no está.
  */
 export default function EmptyState({
   title = "Todavía no hay nada trazado aquí",
@@ -10,9 +10,11 @@ export default function EmptyState({
   hint?: string;
 }) {
   return (
-    <div className="grid-iso border border-dashed border-blueline/40 px-6 py-16 text-center">
-      <p className="lettering mb-3 text-xl text-graphite">{title}</p>
-      <p className="mx-auto max-w-sm text-sm text-graphite/70">{hint}</p>
+    <div className="border-2 border-dashed border-rule bg-sheet/60 px-6 py-16 text-center">
+      <p className="subhead mb-2 text-lg text-ink">{title}</p>
+      <p className="mx-auto max-w-md text-sm leading-relaxed text-ink-soft">
+        {hint}
+      </p>
     </div>
   );
 }

@@ -5,9 +5,16 @@ import { formatDate } from "@/lib/slug";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 
 /**
- * Ficha de publicación. Muestra en línea todo lo que el administrador adjuntó:
- * videos de YouTube, videos subidos, fotos y enlaces externos.
+ * Una publicación del cuaderno. Muestra en línea todo lo que se adjuntó desde
+ * el panel: videos de YouTube, videos subidos, fotos y enlaces externos.
  */
+/** Cuantas menos fotos haya, más grande se ve cada una. */
+function imageGrid(count: number): string {
+  if (count === 1) return "grid-cols-1";
+  if (count === 2) return "grid-cols-2";
+  return "grid-cols-2 sm:grid-cols-3";
+}
+
 export default function PostCard({
   post,
   code,
@@ -21,30 +28,23 @@ export default function PostCard({
   const links = post.media.filter((m) => m.type === "link");
 
   return (
-    <article className="group relative border border-blueline/40 bg-prussian/90 transition-colors duration-300 hover:border-cyan/60">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -left-px -top-px h-4 w-4 border-l-2 border-t-2 border-amber opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
-      <header className="flex items-center justify-between gap-4 border-b border-blueline/30 px-5 py-3">
-        <span className="tag text-amber">{code}</span>
-        <span className="tag text-blueline">{formatDate(post.createdAt)}</span>
+    <article className="sheet flex flex-col">
+      <header className="flex items-baseline justify-between gap-4 border-b border-rule px-5 py-3">
+        <span className="datum text-pine">{code}</span>
+        <span className="datum text-ink-soft">{formatDate(post.createdAt)}</span>
       </header>
 
       <div className="p-5">
-        <h3 className="lettering mb-2 text-xl text-chalk transition-colors group-hover:text-cyan">
-          {post.title}
-        </h3>
+        <h3 className="subhead mb-2 text-xl text-ink">{post.title}</h3>
 
         {post.summary ? (
-          <p className="mb-4 text-sm leading-relaxed text-graphite">
+          <p className="mb-4 text-base leading-relaxed text-ink-soft">
             {post.summary}
           </p>
         ) : null}
 
         {post.body ? (
-          <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-chalk/80">
+          <p className="mb-5 whitespace-pre-line text-base leading-relaxed text-ink">
             {post.body}
           </p>
         ) : null}
@@ -56,7 +56,7 @@ export default function PostCard({
           return (
             <div
               key={item.id}
-              className="mb-4 aspect-video w-full border border-blueline/40"
+              className="mb-4 aspect-video w-full border border-rule bg-ink"
             >
               <iframe
                 src={embed}
@@ -77,29 +77,36 @@ export default function PostCard({
             src={item.url}
             controls
             preload="metadata"
-            className="mb-4 w-full border border-blueline/40 bg-ferro"
+            className="mb-4 w-full border border-rule bg-ink"
           >
             Tu navegador no puede reproducir este video.
           </video>
         ))}
 
-        {/* Fotos */}
+        {/* Fotos de las láminas.
+            Son el contenido principal del cuaderno, así que se muestran lo más
+            grandes que permita la ficha y con `object-contain`: recortar un
+            dibujo técnico le quita justo lo que hay que ver. */}
         {images.length > 0 ? (
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className={`mb-4 grid gap-3 ${imageGrid(images.length)}`}>
             {images.map((item) => (
               <a
                 key={item.id}
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative aspect-4/3 border border-blueline/40 transition-colors hover:border-amber"
+                className="relative aspect-4/3 border border-rule bg-sheet-sunk transition-colors hover:border-pine"
               >
                 <Image
                   src={item.url}
                   alt={item.label ?? post.title}
                   fill
-                  sizes="(max-width: 640px) 50vw, 240px"
-                  className="object-cover"
+                  sizes={
+                    images.length === 1
+                      ? "(max-width: 1024px) 92vw, 560px"
+                      : "(max-width: 1024px) 46vw, 280px"
+                  }
+                  className="object-contain"
                 />
               </a>
             ))}
@@ -108,14 +115,14 @@ export default function PostCard({
 
         {/* Enlaces externos */}
         {links.length > 0 ? (
-          <ul className="flex flex-col gap-1.5 border-t border-blueline/30 pt-4">
+          <ul className="flex flex-col gap-2 border-t border-rule pt-4">
             {links.map((item) => (
               <li key={item.id}>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tag inline-flex items-center gap-2 normal-case tracking-normal text-cyan transition-colors hover:text-amber"
+                  className="datum inline-flex items-baseline gap-2 text-pine underline-offset-4 transition-colors hover:text-ink hover:underline"
                 >
                   <span aria-hidden>↗</span>
                   {item.label ?? item.url}

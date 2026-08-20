@@ -36,6 +36,7 @@ export default async function PlanosIndex({
         title={sub.title}
         blurb={sub.blurb}
         meta={`${section.planos.length} láminas`}
+        line={sub.line}
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">

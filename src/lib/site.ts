@@ -7,14 +7,23 @@ import type { SectionSlug, SubsectionSlug } from "@/db/schema";
 export const site = {
   name: "Cuaderno Virtual",
   shortName: "CV",
-  author: "Leonardo Chapal Díaz",
+  author: "Michael López",
   school: "I.E.M Técnico Industrial",
   course: "Grado 9-2",
   subject: "Dibujo Técnico · Diseño Aplicado",
   location: "Pasto, Colombia",
-  github: "https://github.com/LeonardoChapal",
-  whatsapp: "https://wa.me/573193106380",
 } as const;
+
+/**
+ * Enlaces de contacto del pie de página. Están vacíos a propósito: el pie
+ * solo muestra los que tengan un valor real, así que el sitio nunca publica
+ * un perfil o un número que no sea del autor. Para activarlos, escribe aquí
+ * la URL completa (o déjalos en "" para ocultarlos).
+ */
+export const contactLinks: { label: string; href: string }[] = [
+  { label: "GitHub", href: "" },
+  { label: "WhatsApp", href: "" },
+].filter((link) => link.href.length > 0);
 
 /* -------------------------------------------------------------------------
  * Modelo de navegación
@@ -31,11 +40,22 @@ export type PlanoItem = {
   blurb: string;
 };
 
+/**
+ * En dibujo técnico cada tipo de línea significa algo. Aquí ese vocabulario
+ * codifica el tipo de contenido, y se distingue por patrón —nunca por color—,
+ * igual que en una lámina real.
+ */
+export type LineType = "visible" | "hidden" | "axis";
+
 export type SubsectionDef = {
   slug: SubsectionKey;
   value: SubsectionSlug;
   title: string;
   blurb: string;
+  /** Tipo de línea con el que se marca esta subsección en todo el sitio. */
+  line: LineType;
+  /** Qué significa esa línea en una lámina. Se muestra en la leyenda. */
+  lineName: string;
 };
 
 export type SubsectionKey = "videos" | "consultas" | "planos";
@@ -57,20 +77,33 @@ const SUBSECTIONS: Record<SubsectionKey, SubsectionDef> = {
     slug: "videos",
     value: "videos",
     title: "Videos de apoyo",
-    blurb: "Material audiovisual que acompaña y explica cada tema.",
+    blurb: "El material de referencia que guía cada ejercicio.",
+    line: "axis",
+    lineName: "Eje · trazo y punto",
   },
   consultas: {
     slug: "consultas",
     value: "consultas",
     title: "Consultas",
-    blurb: "Investigaciones, definiciones y trabajos de consulta.",
+    blurb: "Lo investigado antes de trazar: definiciones y normas.",
+    line: "hidden",
+    lineName: "Trazos · arista oculta",
   },
   planos: {
     slug: "planos",
     value: "planos",
     title: "Planos",
-    blurb: "Láminas, proyectos y ejercicios de trazado.",
+    blurb: "El trabajo terminado: láminas, proyectos y ejercicios.",
+    line: "visible",
+    lineName: "Continua gruesa · arista vista",
   },
+};
+
+/** Clase CSS del patrón de línea. Definidas en `globals.css`. */
+export const LINE_CLASS: Record<LineType, string> = {
+  visible: "line-visible",
+  hidden: "line-hidden",
+  axis: "line-axis",
 };
 
 export const SECTIONS: SectionDef[] = [

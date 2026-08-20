@@ -1,31 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Narrow, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Chivo, DM_Mono, Petrona } from "next/font/google";
 
 import { site } from "@/lib/site";
 
 import "./globals.css";
 
-/** Lettering de lámina: condensada, monolineal, de linaje DIN. */
-const archivoNarrow = Archivo_Narrow({
-  variable: "--font-archivo-narrow",
+/** Títulos: grotesca sólida de Omnibus-Type (Buenos Aires). */
+const chivo = Chivo({
+  variable: "--font-chivo",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-/** Texto corrido: Plex fue diseñada para contextos técnicos y de ingeniería. */
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+/**
+ * Texto corrido: serif de la misma fundición. Las consultas son textos de
+ * investigación y se leen mejor en serif que en una grotesca.
+ */
+const petrona = Petrona({
+  variable: "--font-petrona",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
-/** Datos técnicos: códigos de lámina, cotas, escalas, fechas. */
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+/** Datos técnicos: códigos de lámina, fechas, contadores. */
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -42,14 +43,11 @@ export const metadata: Metadata = {
     locale: "es_CO",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06121f",
+  themeColor: "#edefec",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,13 +55,19 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  /**
+   * Las variables de next/font van en <html>, no en <body>: los tokens de
+   * `@theme` que las referencian (--font-body, --font-display, --font-mono)
+   * se declaran en `:root`, y una custom property sólo puede resolver otra
+   * que exista en el mismo elemento. Declarándolas en <body> quedarían sin
+   * valor en `:root` y las tres familias caerían a la fuente del sistema.
+   */
   return (
-    <html lang="es">
-      <body
-        className={`${archivoNarrow.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="es"
+      className={`${chivo.variable} ${petrona.variable} ${dmMono.variable}`}
+    >
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

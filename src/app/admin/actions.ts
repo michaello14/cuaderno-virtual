@@ -13,6 +13,7 @@ import {
   postMedia,
   posts,
 } from "@/db/schema";
+import { deleteBlobs } from "@/lib/blob";
 import { getSectionByValue } from "@/lib/site";
 import { slugify } from "@/lib/slug";
 
@@ -249,6 +250,17 @@ export async function updatePost(
       .where(eq(posts.id, id));
 
     // Se reemplaza la lista de adjuntos por la enviada desde el formulario.
+    // Los archivos que el editor quitó salen también de Vercel Blob.
+    const previousMedia = await db
+      .select({ url: postMedia.url })
+      .from(postMedia)
+      .where(eq(postMedia.postId, id));
+
+    const keptUrls = new Set(parsed.media.map((item) => item.url));
+    const orphaned = previousMedia
+      .map((item) => item.url)
+      .filter((url) => !keptUrls.has(url));
+
     await db.delete(postMedia).where(eq(postMedia.postId, id));
     if (parsed.media.length > 0) {
       await db.insert(postMedia).values(
@@ -263,6 +275,8 @@ export async function updatePost(
         })),
       );
     }
+
+    await deleteBlobs(orphaned);
 
     // Refresca tanto el destino nuevo como el anterior, por si se movió.
     if (previous) {
@@ -301,8 +315,16 @@ export async function deletePost(formData: FormData): Promise<void> {
       .where(eq(posts.id, id))
       .limit(1);
 
+    // Las URLs se leen antes de borrar: post_media desaparece en cascada.
+    const media = await db
+      .select({ url: postMedia.url })
+      .from(postMedia)
+      .where(eq(postMedia.postId, id));
+
     // post_media tiene ON DELETE CASCADE, así que se borra junto con el post.
     await db.delete(posts).where(eq(posts.id, id));
+
+    await deleteBlobs(media.map((item) => item.url));
 
     if (previous) {
       revalidateFor(previous.section, previous.subsection, previous.planoSlug);
