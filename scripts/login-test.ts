@@ -83,11 +83,21 @@ async function main() {
   const blobOk = res.status === 200 && uploadText.includes("clientToken");
   console.log(
     `7. Almacenamiento de archivos ${res.status} ${
-      blobOk
-        ? "Blob conectado"
-        : "SIN BLOB — falta crear el store o volver a desplegar"
+      blobOk ? "Blob conectado" : "SIN BLOB"
     }`,
   );
+
+  // Cuando falla, el mensaje del servidor dice exactamente qué falta.
+  if (!blobOk) {
+    let detalle = uploadText.slice(0, 200);
+    try {
+      const parsed = JSON.parse(uploadText) as { error?: string };
+      if (parsed.error) detalle = parsed.error;
+    } catch {
+      // Respuesta no-JSON: se muestra tal cual.
+    }
+    console.log(`   └─ ${detalle}`);
+  }
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
