@@ -79,7 +79,8 @@ quedan vacías en vez de romper el build.
 | `npm run build`     | Build de producción                             |
 | `npm run typecheck` | Comprueba tipos sin compilar                    |
 | `npm run lint`      | ESLint                                          |
-| `npm run db:push`   | Aplica el esquema a Neon                        |
+| `npm run db:migrate`| Aplica las migraciones a Neon                   |
+| `npm run db:push`   | Empuja el esquema sin migración (pide confirmar)|
 | `npm run db:setup`  | Esquema + administrador + comprobación, de una  |
 | `npm run db:seed`   | Crea o actualiza el administrador               |
 | `npm run db:studio` | Explorador visual de la base de datos           |
@@ -125,8 +126,7 @@ Todas están documentadas en [`.env.example`](.env.example).
 5. **Crear las tablas y el administrador**
    - En local, con el `.env.local` apuntando a Neon:
      ```bash
-     npm run db:push
-     npm run db:seed
+     npm run db:setup
      ```
 
 6. **Comprobar la conexión**
